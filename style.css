@@ -1,0 +1,108 @@
+:root{color-scheme:light;--santan:#fbf6ea;--kartu:#fffdf7;--pandan:#14523f;--aren:#8a4a22;--nangka:#f3b51b;--tinta:#20302a;--redup:#5d6b64;--garis:#e6dcc4}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--santan);color:var(--tinta);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);color:var(--pandan)}
+.wrap{max-width:1080px;margin:auto;padding-inline:20px}section.wrap,section>.wrap{padding-block:52px}
+nav{position:sticky;top:0;z-index:5;background:var(--kartu);border-bottom:1px solid var(--garis)}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding-block:12px}
+nav b{color:var(--pandan)}nav div{display:flex;flex-wrap:wrap;gap:4px 16px}nav a{text-decoration:none;color:var(--tinta);font-weight:600;font-size:.9rem}
+.hero{background:var(--pandan);color:#fff;border-bottom:8px solid var(--nangka)}.hero h1{font-size:clamp(2.1rem,6vw,3.6rem)}.hero p{max-width:58ch}
+.angka{display:flex;flex-wrap:wrap;gap:32px;margin-top:24px}.angka strong{display:block;font-size:2.1rem;color:var(--nangka)}
+.tombol{display:inline-block;font:700 .9rem 'Plus Jakarta Sans',system-ui,sans-serif;padding:10px 18px;border-radius:999px;border:0;background:var(--nangka);color:#2b2100;text-decoration:none;cursor:pointer}
+.tombol.garis{background:transparent;border:1.5px solid var(--pandan);color:var(--pandan)}
+.saring{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:22px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--garis);border-radius:10px;background:#fff;color:var(--tinta)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.kartu>img,.sampul{width:100%;height:160px;object-fit:cover;background:#d5ead9;display:grid;place-items:center;font-size:2rem;color:var(--pandan);font-weight:700}
+.isi{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}.isi small{color:var(--aren);font-weight:700}.isi p{margin:0;color:var(--redup)}
+.bawah{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+form{display:grid;gap:10px;max-width:560px}
+.ulasan{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px;margin-top:12px}
+.balasan{border-left:4px solid var(--nangka);padding-left:12px;margin-top:8px}
+.catatan{background:#fbe3a6;padding:8px 20px;text-align:center;font-size:.9rem;font-weight:600}
+footer{background:var(--pandan);color:#fff;padding:30px 0}footer a{color:var(--nangka)}
+[hidden]{display:none!important}
+
+/* Tampilan 16:9 tanpa gulir */
+body.panggung{overflow:hidden;height:100vh;background:#0b2e23}
+#layar{position:fixed;left:50%;top:50%;width:1280px;height:720px;background:var(--santan);overflow:hidden}
+.panggung nav{position:static;height:68px;display:flex;justify-content:space-between;align-items:center;padding:0 40px}
+.panggung nav b{font-size:1.2rem}.panggung #menu{gap:8px;align-items:center}
+#menu button{font:600 1rem 'Plus Jakarta Sans',system-ui,sans-serif;background:none;border:0;border-radius:999px;padding:8px 16px;color:var(--tinta);cursor:pointer}
+#menu button[aria-current]{background:var(--pandan);color:#fff}#menu a{padding:8px 16px}
+.panggung .catatan{position:absolute;right:16px;bottom:10px;border-radius:999px;padding:3px 14px;z-index:6}
+.view{height:652px;padding:28px 40px}.view h2{margin-bottom:16px}
+.view.hero{display:flex;align-items:center;justify-content:space-between;gap:48px;padding:0 80px;border-bottom:0}
+.hero h1{font-size:3.6rem}.hero p{font-size:1.1rem}.sosial{margin-top:32px}.sosial a{color:var(--nangka)}
+.foto{flex:none;width:280px;height:360px;border-radius:150px 150px 18px 18px;background:var(--santan);color:var(--aren);border:8px solid var(--nangka);display:grid;place-items:center;font:700 5rem 'Bricolage Grotesque',system-ui,sans-serif;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.panggung .saring{grid-template-columns:2fr 1fr 1fr 1.3fr}
+.panggung .grid{grid-template-columns:repeat(4,1fr);height:420px;align-content:start}
+.panggung #dok{grid-template-columns:repeat(3,1fr);height:490px}
+.panggung .kartu{height:410px}.panggung .kartu>img,.panggung .sampul{height:170px;flex:none}
+.panggung .isi h3{margin:0;font-size:1.15rem}.panggung .isi p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.95rem}
+.halaman{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px}.halaman button:disabled{opacity:.35;cursor:default}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:40px}.panggung textarea{resize:none}
+.panggung .ulasan{margin-top:0;max-height:490px;overflow:hidden;overflow-wrap:anywhere;font-size:.9rem;line-height:1.45}
+.panggung .foto{width:340px;height:460px;border-radius:180px 180px 18px 18px;background:#fff}
+.panggung .foto img{object-fit:cover;object-position:50% 100%;padding-top:0}
+
+.merek{letter-spacing:.14em}
+.hero h1.judul{font-size:6rem;letter-spacing:.06em;margin:0}
+.panjang{font-size:1.6rem}.panjang b{color:var(--nangka)}
+.oleh{margin-top:6px;font-weight:600;opacity:.85}
+.hero .sosial{margin-top:20px}.hero .angka{margin-top:14px}
+.panggung .foto{width:460px;height:460px;border-radius:28px}
+.panggung .view.hero{gap:32px;padding:0 60px}
+.panggung .kartu>img{height:162px}
+
+/* Latar ilustrasi */
+#layar{background:#d6ecff url(img/latar.jpg) center/cover no-repeat}
+.panggung nav{background:rgba(255,253,247,.9)}
+.panggung .view.hero{position:relative;background:none;color:var(--tinta);align-items:flex-start;padding:28px 60px 0 100px}
+.panggung .hero h1.judul{font-size:5.2rem;color:var(--pandan);line-height:1.05}
+.panggung .hero .panjang{font-size:1.45rem;font-weight:600}.panggung .panjang b{color:var(--aren);font-weight:800}
+.panggung .hero .oleh{opacity:1}.panggung .hero p{font-size:1.05rem;max-width:52ch;margin:12px 0 16px}
+.panggung .foto{width:400px;height:400px;border-color:#fff;box-shadow:0 12px 30px rgba(20,60,80,.2)}
+.panggung .hero .angka,.panggung .hero .sosial{position:absolute;left:395px;width:590px;margin:0;justify-content:center;text-align:center;background:rgba(255,253,247,.92);border-radius:16px}
+.panggung .hero .angka{bottom:66px;gap:56px;padding:8px 16px}
+.panggung .hero .angka strong{color:var(--pandan);font-size:1.8rem;line-height:1.3}
+.panggung .hero .sosial{bottom:20px;padding:5px 12px;font-size:.95rem}.panggung .hero .sosial a{color:var(--pandan);font-weight:700}
+.panggung #fUmpan,.panggung #ulasan .ulasan{background:rgba(255,253,247,.94);border-radius:16px}
+.panggung #fUmpan{padding:16px;align-self:start}
+.panggung .view h2{width:fit-content;background:rgba(255,253,247,.93);border-radius:14px;padding:4px 16px;margin-bottom:12px}
+.panggung .hero .sosial{display:flex;gap:36px;align-items:center}
+.sosial a{display:inline-flex;align-items:center;gap:8px}.ikon{width:24px;height:24px;flex:none}
+.hero h1.judul img{display:block;max-width:520px;max-height:130px}
+.beranda-logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px;cursor:pointer;font:inherit;border-radius:12px}
+.beranda-logo img{width:44px;height:44px;object-fit:contain}
+.panggung .hero h1.judul img{width:620px;max-width:none;max-height:none;margin:0 0 6px -10px;filter:drop-shadow(0 6px 10px rgba(20,60,80,.22))}
+.panggung .view.hero{padding-top:44px}
+.panggung .hero p#tujuan{font-size:1.2rem;font-weight:600;max-width:50ch;margin:18px 0 0}
+.profil{margin:0;flex:none;text-align:center}.panggung .hero .profil .oleh{display:inline-block;margin-top:12px;padding:5px 20px;border-radius:999px;background:rgba(255,253,247,.94);color:var(--pandan);font-weight:800;font-size:1.1rem}
+
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(fonts/baloo2-600.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(fonts/baloo2-800.woff2) format('woff2')}
+.panggung .hero p#tujuan{width:600px;max-width:none;margin:20px 0 0;padding:18px 28px;text-align:center;text-wrap:balance;font:600 1.6rem/1.5 'Baloo 2',system-ui,sans-serif;color:#0f4a2a;background:rgba(255,253,247,.9);border:3px solid #fff;border-radius:28px;box-shadow:0 0 0 3px var(--nangka),0 12px 28px rgba(20,60,80,.18)}
+#tujuan mark{font-weight:800;color:inherit;background:linear-gradient(transparent 58%,#ffd84d 58%,#ffd84d 90%,transparent 90%)}
+
+/* Kartu profil, senada dengan kartu tujuan */
+.panggung .hero .profil{width:392px;height:452px;padding:13px;display:flex;flex-direction:column;gap:12px;background:rgba(255,253,247,.94);border:3px solid #fff;border-radius:28px;box-shadow:0 0 0 3px var(--nangka),0 12px 28px rgba(20,60,80,.18)}
+.panggung .hero .profil .foto{width:360px;height:360px;flex:none;border:0;border-radius:18px;box-shadow:none}
+.panggung .hero .profil .oleh{flex:1;display:grid;place-items:center;margin:0;padding:0;border-radius:999px;background:var(--pandan);color:#fff;font:800 1.25rem 'Baloo 2',system-ui,sans-serif}
+
+/* Judul bergerak */
+.panggung .hero h1.judul img{animation:ayun 3.2s ease-in-out infinite}
+@keyframes ayun{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-8px) rotate(-1deg) scale(1.02)}50%{transform:translateY(0) rotate(0) scale(1)}75%{transform:translateY(-8px) rotate(1deg) scale(1.02)}}
+
+/* Timbul saat diarahkan */
+#menu button,.beranda-logo,.sosial a,.panggung .kartu{transition:transform .2s ease,box-shadow .2s ease,background-color .2s}
+#menu button:hover,#menu button:focus-visible,.beranda-logo:hover,.beranda-logo:focus-visible{transform:translateY(-4px);box-shadow:0 8px 16px rgba(20,60,80,.25)}
+#menu button:not([aria-current]):hover{background:#fff}
+.sosial a{padding:2px 12px;border-radius:999px}
+.sosial a:hover,.sosial a:focus-visible{transform:translateY(-5px) scale(1.05);background:#fff;box-shadow:0 8px 16px rgba(20,60,80,.28)}
+.panggung .kartu:hover,.panggung .kartu:focus-within{transform:translateY(-10px) scale(1.03);box-shadow:0 0 0 3px var(--nangka),0 18px 30px rgba(20,60,80,.3);position:relative;z-index:2}
+.panggung .hero .sosial{gap:12px}
+@media (prefers-reduced-motion:reduce){.panggung .hero h1.judul img{animation:none}}

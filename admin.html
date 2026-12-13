@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin AKSARA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap"><b>Panel Admin</b><div><a href="index.html">Lihat web</a><a href="#" id="keluar" hidden>Keluar</a></div></div></nav>
+<section class="wrap" id="login"><h2>Masuk sebagai admin</h2><button class="tombol" id="masuk">Masuk dengan Google</button><p id="pesanLogin"></p></section>
+<main id="panel" hidden>
+<section class="wrap"><h2>Tambah atau ubah media</h2>
+<form id="fMedia">
+  <input type="hidden" name="idm">
+  <input name="judul" placeholder="Judul" required>
+  <textarea name="deskripsi" placeholder="Deskripsi singkat" rows="3"></textarea>
+  <select name="jenis" aria-label="Jenis"></select><select name="kelas" aria-label="Kelas"></select><select name="mapel" aria-label="Mata pelajaran"></select>
+  <input name="tautan" placeholder="Tautan media (https://...)">
+  <input name="gambar" placeholder="Gambar sampul, mis. img/dawet.jpg (boleh kosong)">
+  <button class="tombol">Simpan media</button>
+</form><p><button type="button" class="tombol" id="salin" hidden>Salin media bawaan ke database</button> <span id="pesanSalin"></span></p><div id="lMedia"></div></section>
+<section class="wrap" hidden><h2>Dokumentasi</h2>
+<form id="fDok"><input name="judul" placeholder="Judul kegiatan" required><textarea name="keterangan" placeholder="Keterangan"></textarea><input name="gambar" placeholder="img/kegiatan1.jpg atau https://..." required><button class="tombol">Tambah dokumentasi</button></form><div id="lDok"></div></section>
+<section class="wrap"><h2>Umpan balik</h2><div id="lUmpan"></div></section>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
