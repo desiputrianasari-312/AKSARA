@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null
+        && request.auth.token.email == 'isi-email-admin@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    match /media/{id} {
+      allow read: if true;
+      allow create, delete: if admin();
+      // pengunjung hanya boleh menambah hitungan "dilihat" sebanyak 1
+      allow update: if admin() ||
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dilihat'])
+         && request.resource.data.dilihat == resource.data.dilihat + 1);
+    }
+    match /dokumentasi/{id} {
+      allow read: if true;
+      allow write: if admin();
+    }
+    match /umpanbalik/{id} {
+      allow read: if admin() || resource.data.tampil == true;
+      allow create: if request.resource.data.keys().hasOnly(['nama','peran','bintang','pesan','tampil','balasan','waktu'])
+        && request.resource.data.keys().hasAll(['nama','peran','bintang','pesan','tampil','balasan','waktu'])
+        && request.resource.data.nama is string && request.resource.data.nama.size() <= 60
+        && request.resource.data.pesan is string && request.resource.data.pesan.size() <= 800
+        && request.resource.data.peran in ['Murid','Orang Tua','Guru','Umum']
+        && request.resource.data.bintang in [1,2,3,4,5]
+        && request.resource.data.tampil == false
+        && request.resource.data.balasan == ''
+        && request.resource.data.waktu == request.time;
+      allow update, delete: if admin();
+    }
+  }
+}
