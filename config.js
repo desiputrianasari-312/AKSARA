@@ -1,12 +1,12 @@
 // Isi dengan data dari Firebase Console > Project settings > Your apps > Web app
 export const firebaseConfig = {
-  apiKey: "ISI_DI_SINI",
-  authDomain: "ISI_DI_SINI",
-  projectId: "ISI_DI_SINI",
-  appId: "ISI_DI_SINI"
+  apiKey: "AIzaSyDjE_1XSUu9iKlilnnrhl5XTEAxeaUP1Sk",
+  authDomain: "aksara-536b3.firebaseapp.com",
+  projectId: "aksara-536b3",
+  appId: "1:942779144275:web:3391f4e6904b8f07c40ea6"
 };
 // Email Google yang menjadi admin. Harus sama dengan yang ada di firestore.rules
-export const ADMIN_EMAIL = "isi-email-admin@gmail.com";
+export const ADMIN_EMAIL = "desiputrianasari@gmail.com";
 
 export const JENIS = ["Gim Edukasi", "Lab Maya", "Video", "MPI", "Poster/Gambar"];
 export const KELAS = ["1","2","3","4","5","6","7","8","9","10","11","12","Umum"];
