@@ -106,3 +106,5 @@ body.panggung{overflow:hidden;height:100vh;background:#0b2e23}
 .panggung .kartu:hover,.panggung .kartu:focus-within{transform:translateY(-10px) scale(1.03);box-shadow:0 0 0 3px var(--nangka),0 18px 30px rgba(20,60,80,.3);position:relative;z-index:2}
 .panggung .hero .sosial{gap:12px}
 @media (prefers-reduced-motion:reduce){.panggung .hero h1.judul img{animation:none}}
+#menu button.musik{border:2px solid var(--nangka);background:#fff7df}
+#menu button.musik[aria-pressed="true"]{background:var(--nangka)}

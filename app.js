@@ -86,3 +86,33 @@ async function mulai() {
   } catch (err) { console.error(err); $("daftar").textContent = "Data gagal dimuat. Muat ulang halaman."; }
 }
 mulai();
+
+// Musik latar: mulai setelah klik pertama (aturan browser), bisa dimatikan lewat tombol di menu
+const lagu = new Audio("musik.mp3");
+lagu.loop = true; lagu.volume = 0.5;
+let mauMusik = true, lanjutkan = false;
+try { mauMusik = localStorage.getItem("musik") !== "mati"; } catch {}
+const tombolMusik = document.createElement("button");
+tombolMusik.type = "button"; tombolMusik.className = "musik";
+document.getElementById("menu").append(tombolMusik);
+const labelMusik = () => {
+  tombolMusik.textContent = lagu.paused ? "♪ Musik: mati" : "♪ Musik: nyala";
+  tombolMusik.setAttribute("aria-pressed", String(!lagu.paused));
+};
+const putar = () => lagu.play().catch(() => {});
+lagu.addEventListener("play", labelMusik); lagu.addEventListener("pause", labelMusik); labelMusik();
+const klikPertama = e => {
+  document.removeEventListener("click", klikPertama, true);
+  if (mauMusik && !tombolMusik.contains(e.target)) putar();
+};
+document.addEventListener("click", klikPertama, true);
+tombolMusik.addEventListener("click", () => {
+  mauMusik = lagu.paused;
+  if (mauMusik) putar(); else lagu.pause();
+  try { localStorage.setItem("musik", mauMusik ? "nyala" : "mati"); } catch {}
+});
+// berhenti saat membuka media di tab lain, supaya tidak bertabrakan dengan suara gim
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { lanjutkan = !lagu.paused; lagu.pause(); }
+  else if (lanjutkan && mauMusik) putar();
+});
