@@ -14,8 +14,7 @@ const contoh = {
     { id:"i", judul:"Kalkulator Matematika (Simulasi Penggunaan Uang)", jenis:"MPI", kelas:"5", mapel:"Matematika", deskripsi:"Berlatih menghitung uang lewat simulasi belanja yang interaktif.", tautan:"https://desiputrianasari.my.canva.site/kalkulator-matematika-uang", gambar:"img/kalkulator-uang.jpg", dilihat:0 },
     { id:"j", judul:"Sejarah Kelahiran Pancasila", jenis:"MPI", kelas:"5", mapel:"Pendidikan Pancasila", deskripsi:"Menelusuri perjalanan lahirnya Pancasila sebagai dasar negara.", tautan:"https://desiputrianasari.my.canva.site/sejarah-kelahiran-pancasila", gambar:"img/sejarah-pancasila.jpg", dilihat:0 },
     { id:"k", judul:"Mengurutkan Planet", jenis:"Gim Edukasi", kelas:"6", mapel:"IPAS", deskripsi:"Menyusun planet di tata surya sesuai urutannya dari Matahari.", tautan:"https://desiputrianasari.my.canva.site/urutan-planet", gambar:"img/urutan-planet.jpg", dilihat:0 },
-    { id:"l", judul:"Ekspedisi Bahasa", jenis:"MPI", kelas:"3", mapel:"Bahasa Indonesia", deskripsi:"Menjelajahi beragam jenis teks, makna denotatif, dan pola kalimat SPOK.", tautan:"https://desiputrianasari-312.github.io/ekspedisi-bahasa-kls3/", gambar:"img/ekspedisi-bahasa.jpg", dilihat:0 },
-    { id:"b", judul:"Penjelajah Bentang Alam", jenis:"Gim Edukasi", kelas:"3", mapel:"IPAS", deskripsi:"Gim 3D tentang bentang alam dan profesi masyarakat.", tautan:"", gambar:"", dilihat:0 }
+    { id:"l", judul:"Ekspedisi Bahasa", jenis:"MPI", kelas:"3", mapel:"Bahasa Indonesia", deskripsi:"Menjelajahi beragam jenis teks, makna denotatif, dan pola kalimat SPOK.", tautan:"https://desiputrianasari-312.github.io/ekspedisi-bahasa-kls3/", gambar:"img/ekspedisi-bahasa.jpg", dilihat:0 }
   ],
   dokumentasi: [], umpanbalik: []
 };
@@ -58,6 +57,19 @@ export async function hapus(nama, id) {
 export async function hitungBuka(id) {
   if (DEMO) { contoh.media.find(x => x.id === id).dilihat++; return; }
   await fs.updateDoc(fs.doc(db, "media", id), { dilihat: fs.increment(1) });
+}
+
+// Jumlah akses bank soal latihan asesmen (koleksi "akses", satu dokumen per id soal)
+const aksesContoh = {};
+export async function ambilAkses() {
+  if (DEMO) return { ...aksesContoh };
+  const s = await fs.getDocs(fs.collection(db, "akses"));
+  return Object.fromEntries(s.docs.map(d => [d.id, Number(d.data().dilihat) || 0]));
+}
+export async function hitungAkses(id) {
+  if (DEMO) { aksesContoh[id] = (aksesContoh[id] || 0) + 1; return; }
+  try { await fs.updateDoc(fs.doc(db, "akses", id), { dilihat: fs.increment(1) }); }
+  catch { await fs.setDoc(fs.doc(db, "akses", id), { dilihat: 1 }); }   // soal baru dibuka pertama kali
 }
 
 // Sekali saja: menyalin media yang sudah disusun di atas ke database Firebase

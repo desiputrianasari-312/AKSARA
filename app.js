@@ -1,5 +1,6 @@
 import { JENIS, KELAS, MAPEL, PERAN, BERANDA } from "./config.js";
-import { DEMO, ambil, tambah, hitungBuka, aman, amanTautan } from "./store.js";
+import { DEMO, ambil, tambah, hitungBuka, ambilAkses, hitungAkses, aman, amanTautan } from "./store.js";
+import { SOAL, KELAS_ASESMEN } from "./soal.js";
 const $ = id => document.getElementById(id);
 const opsi = (el, list, awalan = "") => list.forEach(v => el.add(new Option(awalan && v !== "Umum" ? awalan + v : v, v)));
 opsi($("fJenis"), JENIS); opsi($("fKelas"), KELAS, "Kelas "); opsi($("fMapel"), MAPEL);
@@ -41,10 +42,49 @@ function bagi(wadah, nav, list, per, buat, kosong) {
 // Panggung 1280x720 (16:9) diperkecil atau diperbesar mengikuti layar
 const paskan = () => $("layar").style.transform = `translate(-50%,-50%) scale(${Math.min(innerWidth / 1280, innerHeight / 720)})`;
 addEventListener("resize", paskan); paskan();
-document.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== b.dataset.v);
-  document.querySelectorAll("#menu [data-v]").forEach(m => m.toggleAttribute("aria-current", m.dataset.v === b.dataset.v));
-}));
+function tampilView(id) {
+  document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== id);
+  document.querySelectorAll("#menu [data-v]").forEach(m => m.toggleAttribute("aria-current", m.dataset.v === id));
+  $("bAsesmen").toggleAttribute("aria-current", id === "asesmen");
+  tutupDrop();
+}
+document.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => tampilView(b.dataset.v)));
+
+// Latihan Asesmen: menu kelas 1-12 -> halaman bank soal
+function tutupDrop() { $("dropKelas").hidden = true; $("bAsesmen").setAttribute("aria-expanded", "false"); }
+$("dropKelas").innerHTML = KELAS_ASESMEN.map(k => `<button type="button" role="menuitem" data-kelas="${k}">Kelas ${k}</button>`).join("");
+$("bAsesmen").addEventListener("click", e => {
+  e.stopPropagation();
+  const buka = $("dropKelas").hidden;
+  $("dropKelas").hidden = !buka; $("bAsesmen").setAttribute("aria-expanded", String(buka));
+});
+document.addEventListener("click", e => { if (!e.target.closest(".menu-asesmen")) tutupDrop(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") tutupDrop(); });
+$("dropKelas").addEventListener("click", e => {
+  const b = e.target.closest("[data-kelas]"); if (b) bukaKelas(b.dataset.kelas);
+});
+let kelasSoal = "1", akses = {};
+opsi($("fMapelSoal"), MAPEL);
+function bukaKelas(k) {
+  kelasSoal = k; $("cariSoal").value = ""; $("fMapelSoal").value = "";
+  $("judulAsesmen").textContent = "Bank Soal Latihan Asesmen Lingkup Materi · Kelas " + k;
+  tampilView("asesmen"); gambarSoal();
+}
+function gambarSoal() {
+  const q = $("cariSoal").value.toLowerCase();
+  const hasil = SOAL.filter(s => s.kelas === kelasSoal &&
+    (!q || s.materi.toLowerCase().includes(q)) && (!$("fMapelSoal").value || s.mapel === $("fMapelSoal").value));
+  bagi("daftarSoal", "hSoal", hasil, 8, s => `<article class="kartu soal"><div class="isi"><small>${aman(s.mapel)} · Kelas ${aman(s.kelas)}</small><h3>${aman(s.materi)}</h3>
+    <div class="bawah"><span>👁 ${akses[s.id] || 0} kali dibuka</span>
+    ${amanTautan(s.tautan) ? `<a class="tombol" data-id="${aman(s.id)}" href="${amanTautan(s.tautan)}" target="_blank" rel="noopener">Kerjakan</a>` : "<span>Segera hadir</span>"}</div></div></article>`,
+    "<p>Belum ada soal untuk kelas ini. Segera hadir.</p>");
+}
+["cariSoal", "fMapelSoal"].forEach(i => $(i).addEventListener("input", gambarSoal));
+$("daftarSoal").addEventListener("click", e => {
+  const a = e.target.closest("a[data-id]"); if (!a) return;
+  const id = a.dataset.id;
+  hitungAkses(id).then(() => { akses[id] = (akses[id] || 0) + 1; gambarSoal(); }).catch(console.error);
+});
 
 function gambar() {
   const q = $("cari").value.toLowerCase();
@@ -81,35 +121,37 @@ $("fUmpan").addEventListener("submit", async e => {
 async function mulai() {
   try {
     media = await ambil("media"); gambar();
+    try { akses = await ambilAkses(); gambarSoal(); } catch (err) { console.error(err); }
     const u = await ambil("umpanbalik", true);
     bagi("ulasan", "hUlasan", u, 1, x => `<div class="ulasan"><b>${aman(x.nama)}</b> · ${aman(x.peran)} · ${"★".repeat(Math.min(5, Math.max(0, x.bintang | 0)))}<br>${aman(x.pesan)}${x.balasan ? `<div class="balasan"><b>Balasan admin</b><br>${aman(x.balasan)}</div>` : ""}</div>`, "<p>Belum ada umpan balik yang ditampilkan.</p>");
   } catch (err) { console.error(err); $("daftar").textContent = "Data gagal dimuat. Muat ulang halaman."; }
 }
 mulai();
 
-// Musik latar: mulai setelah klik pertama (aturan browser), bisa dimatikan lewat tombol di menu
+// Musik latar: dicoba langsung menyala saat web dibuka. Kalau browser menahannya
+// (aturan autoplay), musik menyala pada sentuhan, klik, atau tombol keyboard pertama.
 const lagu = new Audio("musik.mp3");
 lagu.loop = true; lagu.volume = 0.5;
 let mauMusik = true, lanjutkan = false;
 try { mauMusik = localStorage.getItem("musik") !== "mati"; } catch {}
 const tombolMusik = document.createElement("button");
 tombolMusik.type = "button"; tombolMusik.className = "musik";
-document.getElementById("menu").append(tombolMusik);
+$("layar").append(tombolMusik);   // pojok kiri bawah
 const labelMusik = () => {
-  tombolMusik.textContent = lagu.paused ? "♪ Musik: mati" : "♪ Musik: nyala";
-  tombolMusik.setAttribute("aria-pressed", String(!lagu.paused));
+  tombolMusik.textContent = mauMusik ? "♪ Musik: nyala" : "♪ Musik: mati";
+  tombolMusik.setAttribute("aria-pressed", String(mauMusik));
 };
 const putar = () => lagu.play().catch(() => {});
-lagu.addEventListener("play", labelMusik); lagu.addEventListener("pause", labelMusik); labelMusik();
-const klikPertama = e => {
-  document.removeEventListener("click", klikPertama, true);
-  if (mauMusik && !tombolMusik.contains(e.target)) putar();
-};
-document.addEventListener("click", klikPertama, true);
+labelMusik();
+if (mauMusik) putar();
+const pemicu = ["pointerdown", "keydown", "touchstart"];
+const mulaiPertama = e => { if (mauMusik && lagu.paused && !tombolMusik.contains(e.target)) putar(); };
+pemicu.forEach(t => addEventListener(t, mulaiPertama, true));
+lagu.addEventListener("playing", () => pemicu.forEach(t => removeEventListener(t, mulaiPertama, true)));
 tombolMusik.addEventListener("click", () => {
-  mauMusik = lagu.paused;
-  if (mauMusik) putar(); else lagu.pause();
+  if (lagu.paused) { mauMusik = true; putar(); } else { mauMusik = false; lagu.pause(); }
   try { localStorage.setItem("musik", mauMusik ? "nyala" : "mati"); } catch {}
+  labelMusik();
 });
 // berhenti saat membuka media di tab lain, supaya tidak bertabrakan dengan suara gim
 document.addEventListener("visibilitychange", () => {

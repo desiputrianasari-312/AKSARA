@@ -106,5 +106,18 @@ body.panggung{overflow:hidden;height:100vh;background:#0b2e23}
 .panggung .kartu:hover,.panggung .kartu:focus-within{transform:translateY(-10px) scale(1.03);box-shadow:0 0 0 3px var(--nangka),0 18px 30px rgba(20,60,80,.3);position:relative;z-index:2}
 .panggung .hero .sosial{gap:12px}
 @media (prefers-reduced-motion:reduce){.panggung .hero h1.judul img{animation:none}}
-#menu button.musik{border:2px solid var(--nangka);background:#fff7df}
-#menu button.musik[aria-pressed="true"]{background:var(--nangka)}
+
+/* Tombol musik: pojok kiri bawah */
+#layar>button.musik{position:absolute;left:18px;bottom:14px;z-index:30;font:700 .9rem 'Plus Jakarta Sans',system-ui,sans-serif;padding:7px 16px;border-radius:999px;border:2px solid var(--nangka);background:rgba(255,247,223,.95);color:var(--tinta);cursor:pointer;box-shadow:0 4px 10px rgba(20,60,80,.2);transition:transform .2s,box-shadow .2s}
+#layar>button.musik[aria-pressed="true"]{background:var(--nangka)}
+#layar>button.musik:hover,#layar>button.musik:focus-visible{transform:translateY(-4px);box-shadow:0 8px 16px rgba(20,60,80,.28)}
+
+/* Menu Latihan Asesmen (dropdown kelas 1-12) */
+.menu-asesmen{position:relative}
+#dropKelas{position:absolute;top:calc(100% + 10px);right:0;z-index:20;width:360px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px;background:rgba(255,253,247,.98);border:3px solid #fff;border-radius:22px;box-shadow:0 0 0 3px var(--nangka),0 16px 30px rgba(20,60,80,.28)}
+#dropKelas button{padding:8px 4px;background:#fff7df;border:1.5px solid var(--garis);font-size:.92rem}
+#dropKelas button:hover,#dropKelas button:focus-visible{background:var(--nangka);transform:translateY(-3px)}
+#asesmen .saring{grid-template-columns:3fr 1.3fr}
+.panggung .kartu.soal{height:196px}
+.kartu.soal .isi{padding:16px 18px}
+.panggung .kartu.soal .isi h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}

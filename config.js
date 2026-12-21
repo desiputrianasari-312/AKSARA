@@ -10,7 +10,7 @@ export const ADMIN_EMAIL = "desiputrianasari@gmail.com";
 
 export const JENIS = ["Gim Edukasi", "Lab Maya", "Video", "MPI", "Poster/Gambar"];
 export const KELAS = ["1","2","3","4","5","6","7","8","9","10","11","12","Umum"];
-export const MAPEL = ["Matematika","IPAS","Pendidikan Pancasila","Bahasa Indonesia","Bahasa Jawa","Seni Rupa","Koding dan KA","Lainnya"];
+export const MAPEL = ["Matematika","IPAS","Pendidikan Pancasila","Bahasa Indonesia","Bahasa Jawa","Seni Rupa","Koding dan KA","Dawet Ayu Banjarnegara","Lainnya"];
 export const PERAN = ["Murid","Orang Tua","Guru","Umum"];
 
 // JUDUL DI BERANDA: ubah tulisan di antara tanda kutip, lalu simpan.
