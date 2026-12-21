@@ -121,3 +121,9 @@ body.panggung{overflow:hidden;height:100vh;background:#0b2e23}
 .panggung .kartu.soal{height:196px}
 .kartu.soal .isi{padding:16px 18px}
 .panggung .kartu.soal .isi h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Umpan balik: 3 per halaman, kartu setinggi sama */
+#ulasan{display:grid;gap:10px}
+.panggung #ulasan .ulasan{margin:0;height:150px;max-height:none;padding:12px 18px;display:flex;flex-direction:column;gap:4px;font-size:.95rem}
+.ulasan .pesan,.ulasan .balasan{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.ulasan .balasan{border-left:4px solid var(--nangka);padding-left:10px;margin-top:2px;font-size:.88rem;color:var(--pandan)}

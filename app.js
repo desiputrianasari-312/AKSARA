@@ -123,7 +123,7 @@ async function mulai() {
     media = await ambil("media"); gambar();
     try { soal = await ambil("soal"); gambarSoal(); } catch (err) { console.error(err); }
     const u = await ambil("umpanbalik", true);
-    bagi("ulasan", "hUlasan", u, 1, x => `<div class="ulasan"><b>${aman(x.nama)}</b> · ${aman(x.peran)} · ${"★".repeat(Math.min(5, Math.max(0, x.bintang | 0)))}<br>${aman(x.pesan)}${x.balasan ? `<div class="balasan"><b>Balasan admin</b><br>${aman(x.balasan)}</div>` : ""}</div>`, "<p>Belum ada umpan balik yang ditampilkan.</p>");
+    bagi("ulasan", "hUlasan", u, 3, x => `<div class="ulasan"><div class="kepala"><b>${aman(x.nama)}</b> · ${aman(x.peran)} · ${"★".repeat(Math.min(5, Math.max(0, x.bintang | 0)))}</div><span class="pesan">${aman(x.pesan)}</span>${x.balasan ? `<span class="balasan"><b>Balasan admin:</b> ${aman(x.balasan)}</span>` : ""}</div>`, "<p>Belum ada umpan balik yang ditampilkan.</p>");
   } catch (err) { console.error(err); $("daftar").textContent = "Data gagal dimuat. Muat ulang halaman."; }
 }
 mulai();
