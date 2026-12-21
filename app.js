@@ -1,6 +1,6 @@
 import { JENIS, KELAS, MAPEL, PERAN, BERANDA } from "./config.js";
-import { DEMO, ambil, tambah, hitungBuka, ambilAkses, hitungAkses, aman, amanTautan } from "./store.js";
-import { SOAL, KELAS_ASESMEN } from "./soal.js";
+import { DEMO, ambil, tambah, hitungBuka, aman, amanTautan } from "./store.js";
+import { KELAS_ASESMEN } from "./soal.js";
 const $ = id => document.getElementById(id);
 const opsi = (el, list, awalan = "") => list.forEach(v => el.add(new Option(awalan && v !== "Umum" ? awalan + v : v, v)));
 opsi($("fJenis"), JENIS); opsi($("fKelas"), KELAS, "Kelas "); opsi($("fMapel"), MAPEL);
@@ -63,7 +63,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") tutupDrop();
 $("dropKelas").addEventListener("click", e => {
   const b = e.target.closest("[data-kelas]"); if (b) bukaKelas(b.dataset.kelas);
 });
-let kelasSoal = "1", akses = {};
+let kelasSoal = "1", soal = [];
 opsi($("fMapelSoal"), MAPEL);
 function bukaKelas(k) {
   kelasSoal = k; $("cariSoal").value = ""; $("fMapelSoal").value = "";
@@ -72,18 +72,18 @@ function bukaKelas(k) {
 }
 function gambarSoal() {
   const q = $("cariSoal").value.toLowerCase();
-  const hasil = SOAL.filter(s => s.kelas === kelasSoal &&
+  const hasil = soal.filter(s => s.kelas === kelasSoal &&
     (!q || s.materi.toLowerCase().includes(q)) && (!$("fMapelSoal").value || s.mapel === $("fMapelSoal").value));
   bagi("daftarSoal", "hSoal", hasil, 8, s => `<article class="kartu soal"><div class="isi"><small>${aman(s.mapel)} · Kelas ${aman(s.kelas)}</small><h3>${aman(s.materi)}</h3>
-    <div class="bawah"><span>👁 ${akses[s.id] || 0} kali dibuka</span>
+    <div class="bawah"><span>👁 ${Number(s.dilihat) || 0} kali dibuka</span>
     ${amanTautan(s.tautan) ? `<a class="tombol" data-id="${aman(s.id)}" href="${amanTautan(s.tautan)}" target="_blank" rel="noopener">Kerjakan</a>` : "<span>Segera hadir</span>"}</div></div></article>`,
     "<p>Belum ada soal untuk kelas ini. Segera hadir.</p>");
 }
 ["cariSoal", "fMapelSoal"].forEach(i => $(i).addEventListener("input", gambarSoal));
 $("daftarSoal").addEventListener("click", e => {
   const a = e.target.closest("a[data-id]"); if (!a) return;
-  const id = a.dataset.id;
-  hitungAkses(id).then(() => { akses[id] = (akses[id] || 0) + 1; gambarSoal(); }).catch(console.error);
+  const s = soal.find(x => x.id === a.dataset.id);
+  hitungBuka(s.id, "soal").then(() => { if (!DEMO) s.dilihat = (s.dilihat || 0) + 1; gambarSoal(); }).catch(console.error);
 });
 
 function gambar() {
@@ -121,7 +121,7 @@ $("fUmpan").addEventListener("submit", async e => {
 async function mulai() {
   try {
     media = await ambil("media"); gambar();
-    try { akses = await ambilAkses(); gambarSoal(); } catch (err) { console.error(err); }
+    try { soal = await ambil("soal"); gambarSoal(); } catch (err) { console.error(err); }
     const u = await ambil("umpanbalik", true);
     bagi("ulasan", "hUlasan", u, 1, x => `<div class="ulasan"><b>${aman(x.nama)}</b> · ${aman(x.peran)} · ${"★".repeat(Math.min(5, Math.max(0, x.bintang | 0)))}<br>${aman(x.pesan)}${x.balasan ? `<div class="balasan"><b>Balasan admin</b><br>${aman(x.balasan)}</div>` : ""}</div>`, "<p>Belum ada umpan balik yang ditampilkan.</p>");
   } catch (err) { console.error(err); $("daftar").textContent = "Data gagal dimuat. Muat ulang halaman."; }

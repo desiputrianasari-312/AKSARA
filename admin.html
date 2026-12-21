@@ -19,6 +19,14 @@
   <input name="gambar" placeholder="Gambar sampul, mis. img/dawet.jpg (boleh kosong)">
   <button class="tombol">Simpan media</button>
 </form><p><button type="button" class="tombol" id="salin" hidden>Salin media bawaan ke database</button> <span id="pesanSalin"></span></p><div id="lMedia"></div></section>
+<section class="wrap"><h2>Tambah atau ubah soal latihan asesmen</h2>
+<form id="fSoal">
+  <input type="hidden" name="ids">
+  <input name="materi" placeholder="Materi, mis. Daur Air dan Kegiatan Manusia" maxlength="120" required>
+  <select name="kelas" aria-label="Kelas"></select><select name="mapel" aria-label="Mata pelajaran"></select>
+  <input name="tautan" placeholder="Tautan soal (https://...), boleh kosong">
+  <button class="tombol">Simpan soal</button>
+</form><div id="lSoal"></div></section>
 <section class="wrap" hidden><h2>Dokumentasi</h2>
 <form id="fDok"><input name="judul" placeholder="Judul kegiatan" required><textarea name="keterangan" placeholder="Keterangan"></textarea><input name="gambar" placeholder="img/kegiatan1.jpg atau https://..." required><button class="tombol">Tambah dokumentasi</button></form><div id="lDok"></div></section>
 <section class="wrap"><h2>Umpan balik</h2><div id="lUmpan"></div></section>

@@ -3,17 +3,10 @@
 //  Edit berkas ini langsung di GitHub (ikon pensil), lalu "Commit changes".
 // ============================================================
 //
-//  CARA MENAMBAH SOAL: salin satu baris { ... }, tempel di bawahnya, ubah isinya.
-//
-//   id      : kode unik tanpa spasi (huruf kecil, angka, tanda -). JANGAN diubah setelah
-//             dipakai, karena jumlah akses menempel pada kode ini.
-//   kelas   : "1" sampai "12" (tulis di dalam tanda kutip)
-//   mapel   : salah satu nama di MAPEL (config.js), mis. "IPAS"
-//   materi  : judul latihan yang tampil di kartu
-//   tautan  : alamat soal (Google Form, Wayground, Canva, web CBT, dll).
-//             Kosongkan "" kalau belum siap, kartu akan menampilkan "Segera hadir".
-//
-//  Soal terbaru taruh di PALING ATAS supaya tampil lebih dulu.
+//  PENTING: soal yang tampil di web ASLI diinput lewat halaman Admin
+//  (admin.html > "Tambah atau ubah soal latihan"), bukan lewat berkas ini.
+//  Isi SOAL di bawah hanya CONTOH untuk pratinjau (mode contoh) dan tidak
+//  dikirim ke database. Daftar kelas di bawah boleh diubah bila perlu.
 
 export const KELAS_ASESMEN = ["1","2","3","4","5","6","7","8","9","10","11","12"];
 
